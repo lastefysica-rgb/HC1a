@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARMONIC CODE ACCESS</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-cyan: #00fff7;
+    --neon-magenta: #ff00c8;
+    --neon-green: #00ff88;
+    --neon-red: #ff2233;
+    --bg-color: #050510;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    /* Effetto scanline stile vecchio monitor */
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+  }
+
+  .terminal {
+    background: rgba(10, 10, 30, 0.9);
+    border: 3px solid var(--neon-cyan);
+    box-shadow: 0 0 20px var(--neon-cyan), inset 0 0 10px var(--neon-cyan);
+    padding: 30px;
+    width: 350px;
+    text-align: center;
+    position: relative;
+    clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+  }
+
+  h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+  }
+
+  .status-bar {
+    font-size: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--neon-magenta);
+  }
+
+  #pin-display {
+    background: #000;
+    border: 1px solid var(--neon-magenta);
+    font-size: 24px;
+    padding: 15px;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green);
+    box-shadow: inset 0 0 15px rgba(255, 0, 200, 0.2);
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  button:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-cyan);
+  }
+
+  button:active {
+    transform: scale(0.9);
+  }
+
+  .btn-unlock {
+    grid-column: span 3;
+    margin-top: 10px;
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+  }
+
+  .btn-unlock:hover {
+    background: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green);
+  }
+
+  /* Animazione Vibrazione Videogioco */
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    10% { transform: translate(-10px, -5px); border-color: var(--neon-red); }
+    30% { transform: translate(10px, 5px); }
+    50% { transform: translate(-10
